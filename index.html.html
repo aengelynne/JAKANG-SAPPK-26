@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jakang Color Studio — SAPPK 26</title>
+<style>
+:root{--ink:#202522;--muted:#707873;--paper:#f6f5f0;--card:#fff;--line:#303733;--accent:#355747}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:28px 5vw 18px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.05;margin:0 0 8px;letter-spacing:-1.2px}header p{margin:0;color:var(--muted)}
+.tag{font-size:11px;letter-spacing:1.5px;font-weight:800;color:var(--accent)}
+main{max-width:1180px;margin:auto;padding:10px 5vw 50px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.8fr);gap:22px}
+.panel{background:var(--card);border:1px solid #e4e5df;border-radius:18px;padding:20px;box-shadow:0 8px 24px #20252208}
+.tabs{display:flex;gap:8px;margin-bottom:16px}.tabs button,.actions button{border:1px solid #d8ddd7;background:#fff;color:var(--ink);padding:10px 15px;border-radius:999px;font-weight:700;cursor:pointer}
+.tabs button.active,.actions button.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.viewlabel{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.viewlabel strong{font-size:14px}.viewlabel span{font-size:12px;color:var(--muted)}
+svg{width:100%;height:auto;display:block;max-height:600px}.piece{stroke:var(--line);stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round;cursor:pointer;transition:fill .15s}.piece:hover{stroke:var(--accent);stroke-width:3}.seam{fill:none;stroke:var(--line);stroke-width:1.4;stroke-dasharray:5 4;pointer-events:none}.detail{fill:none;stroke:var(--line);stroke-width:2;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;color:var(--muted);font-size:12px}.dot{display:inline-block;width:10px;height:10px;border:1px solid #777;border-radius:3px;margin-right:5px;vertical-align:-1px}
+h2{font-size:17px;margin:0 0 5px}.sub{font-size:12px;color:var(--muted);margin:0 0 18px}
+.field{padding:13px 0;border-top:1px solid #eceee9}.field:first-of-type{border-top:0}.fieldtop{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}.field label{font-weight:750;font-size:13px}.field small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.entry{display:flex;gap:8px;align-items:center}.entry input[type=color]{width:42px;height:38px;padding:2px;border:1px solid #d9ddd7;border-radius:9px;background:#fff;cursor:pointer}.entry input[type=text]{width:100%;min-width:0;border:1px solid #d9ddd7;border-radius:9px;padding:10px 11px;font:600 13px ui-monospace,monospace;text-transform:uppercase}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.actions button{font-size:12px}.hint{background:#f3f6f2;border-radius:12px;padding:12px;color:#536057;font-size:12px;margin-top:15px}
+footer{max-width:1180px;margin:-25px auto 35px;padding:0 5vw;color:var(--muted);font-size:11px}
+@media(max-width:800px){main{grid-template-columns:1fr}header{padding-top:22px}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<header><div><div class="tag">SAPPK 26 · JAKANG PROJECT</div><h1>Jakang Color Studio</h1><p>Masukkan HEX, lihat warna jaket berubah secara langsung.</p></div><div class="tag">REVERSIBLE / TWO-SIDED</div></header>
+<main>
+<section class="panel">
+ <div class="tabs"><button class="active" data-face="a">FACE 1</button><button data-face="b">FACE 2 · REVERSIBLE</button></div>
+ <div class="viewlabel"><strong id="faceTitle">Wajah pertama</strong><span id="viewTitle">Tampak depan & belakang</span></div>
+ <svg id="jacket" viewBox="0 0 900 470" role="img" aria-label="Ilustrasi jaket tampak depan dan belakang">
+  <g transform="translate(15 5)">
+   <!-- FRONT -->
+   <g id="front">
+    <path class="piece" data-part="primary" d="M125 92 L195 57 L252 42 L286 22 L360 22 L394 42 L451 57 L520 92 L552 415 L455 440 L190 440 L93 415 Z"/>
+    <path class="piece" data-part="comp1" d="M125 92 L195 57 L225 112 L183 235 L93 415 L52 400 L89 174 Z"/>
+    <path class="piece" data-part="comp1" d="M520 92 L451 57 L421 112 L463 235 L552 415 L593 400 L556 174 Z"/>
+    <path class="piece" data-part="comp2" d="M286 22 L360 22 L394 42 L370 115 L323 145 L276 115 L252 42 Z"/>
+    <path class="piece" data-part="comp2" d="M93 415 L190 440 L455 440 L552 415 L548 454 L97 454 Z"/>
+    <path class="piece" data-part="comp3" d="M252 42 L286 22 L323 84 L276 115 Z"/>
+    <path class="piece" data-part="comp3" d="M394 42 L360 22 L323 84 L370 115 Z"/>
+    <path class="piece" data-part="comp3" d="M174 295 L194 302 L164 365 L145 357 Z"/>
+    <path class="piece" data-part="comp3" d="M430 302 L450 295 L479 357 L460 365 Z"/>
+    <path class="piece" data-part="comp3" d="M286 22 L360 22 L394 42 L370 115 L323 145 L276 115 L252 42 Z" opacity=".001"/>
+    <path class="detail" d="M323 84 L323 454 M286 22 L323 84 L360 22 M97 454 L548 454"/>
+    <path class="seam" d="M125 92 L93 415 M520 92 L552 415 M190 440 L190 415 M455 440 L455 415"/>
+    <path class="detail" d="M145 357 L164 365 M460 365 L479 357"/>
+   </g>
+   <!-- BACK -->
+   <g id="back" transform="translate(620 0)">
+    <path class="piece" data-part="primary" d="M125 92 L195 57 L252 42 L286 22 L360 22 L394 42 L451 57 L520 92 L552 415 L455 440 L190 440 L93 415 Z"/>
+    <path class="piece" data-part="comp1" d="M125 92 L195 57 L225 112 L183 235 L93 415 L52 400 L89 174 Z"/>
+    <path class="piece" data-part="comp1" d="M520 92 L451 57 L421 112 L463 235 L552 415 L593 400 L556 174 Z"/>
+    <path class="piece" data-part="comp2" d="M286 22 L360 22 L394 42 L370 115 L323 145 L276 115 L252 42 Z"/>
+    <path class="piece" data-part="comp2" d="M93 415 L190 440 L455 440 L552 415 L548 454 L97 454 Z"/>
+    <path class="piece" data-part="comp3" d="M252 42 L286 22 L323 84 L276 115 Z"/>
+    <path class="piece" data-part="comp3" d="M394 42 L360 22 L323 84 L370 115 Z"/>
+    <path class="detail" d="M125 92 Q323 165 520 92 M97 454 L548 454"/>
+    <path class="seam" d="M125 92 L93 415 M520 92 L552 415"/>
+   </g>
+  </g>
+ </svg>
+ <div class="legend"><span><i class="dot" style="background:#d8d8d2"></i>Badan</span><span><i class="dot" style="background:#aaa"></i>Panel / aksen</span><span>Klik area jaket untuk memilih warna lewat panel.</span></div>
+</section>
+<aside class="panel">
+ <h2>Color palette</h2><p class="sub">Atur warna untuk wajah yang sedang dipilih.</p>
+ <div id="fields"></div>
+ <div class="actions"><button class="primary" id="reset">Reset warna</button><button id="download">Unduh preview PNG</button></div>
+ <div class="hint">Tips: ketik kode HEX seperti <b>#355747</b>. Pilihan warna akan diterapkan ke kedua ilustrasi (depan dan belakang) pada wajah yang aktif.</div>
+</aside>
+</main>
+<footer>Preview ilustratif untuk eksplorasi warna. Detail konstruksi, pola panel, dan penempatan warna final tetap perlu dikonfirmasi melalui vendor.</footer>
+<script>
+const defaults={a:{primary:"#D8D8D2",comp1:"#A9BDA8",comp2:"#355747",comp3:"#202522"},b:{primary:"#F4F0E8",comp1:"#C9B9A5",comp2:"#6D746B",comp3:"#303A35"}};
+const labels=[["primary","PRIMARY","Warna dasar wajah pertama"],["comp1","COMPLEMENTARY 1","Warna pendukung pertama"],["comp2","COMPLEMENTARY 2","Warna pendukung kedua"],["comp3","COMPLEMENTARY 3","Warna pendukung ketiga"]];
+let face="a", selected="primary", colors=JSON.parse(JSON.stringify(defaults));
+const fields=document.getElementById("fields");
+function validHex(v){return /^#([0-9a-f]{6})$/i.test(v)}
+function renderFields(){
+ fields.innerHTML="";
+ labels.forEach(([key,name,desc])=>{
+  const wrap=document.createElement("div");wrap.className="field";
+  wrap.innerHTML=`<div class="fieldtop"><div><label>${name}</label><small>${desc}</small></div></div><div class="entry"><input type="color" aria-label="${name} color"><input type="text" maxlength="7" spellcheck="false" aria-label="${name} HEX"></div>`;
+  const picker=wrap.querySelector('input[type=color]'),text=wrap.querySelector('input[type=text]');
+  picker.value=colors[face][key];text.value=colors[face][key];
+  picker.addEventListener("input",()=>{colors[face][key]=picker.value;text.value=picker.value.toUpperCase();paint()});
+  text.addEventListener("input",()=>{let v=text.value.trim();if(validHex(v)){colors[face][key]=v;picker.value=v;paint()}});
+  text.addEventListener("blur",()=>{if(!validHex(text.value))text.value=colors[face][key].toUpperCase()});
+  fields.appendChild(wrap);
+ });
+}
+function paint(){
+ document.querySelectorAll("#jacket [data-part]").forEach(el=>{
+  const key=el.dataset.part;el.style.fill=colors[face][key];
+ });
+ document.getElementById("faceTitle").textContent=face==="a"?"Wajah pertama":"Wajah kedua · reversible";
+}
+function setFace(f){
+ face=f;document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.face===f));
+ renderFields();paint();
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>setFace(b.dataset.face)));
+document.getElementById("reset").addEventListener("click",()=>{colors[face]=JSON.parse(JSON.stringify(defaults[face]));renderFields();paint()});
+document.querySelectorAll("#jacket [data-part]").forEach(el=>el.addEventListener("click",()=>{selected=el.dataset.part;const inputs=[...fields.querySelectorAll('input[type=text]')];const idx=labels.findIndex(x=>x[0]===selected);if(inputs[idx]){inputs[idx].focus();inputs[idx].select()}}));
+document.getElementById("download").addEventListener("click",()=>{
+ const svg=document.getElementById("jacket").cloneNode(true);
+ const serializer=new XMLSerializer();const source=serializer.serializeToString(svg);
+ const blob=new Blob([source],{type:"image/svg+xml;charset=utf-8"});const url=URL.createObjectURL(blob);
+ const img=new Image();img.onload=()=>{const canvas=document.createElement("canvas");canvas.width=1800;canvas.height=940;const ctx=canvas.getContext("2d");ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(url);const a=document.createElement("a");a.download=`jakang-sappk26-face-${face}.png`;a.href=canvas.toDataURL("image/png");a.click()};img.src=url;
+});
+renderFields();paint();
+</script>
+</body></html>
